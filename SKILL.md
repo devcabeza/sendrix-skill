@@ -54,6 +54,7 @@ Instead of talking to an email provider (Resend, Postmark, SMTP) directly from e
 | Outbound webhooks (signed HMAC) | project webhook config | [webhooks.md](references/webhooks.md) |
 | Provider failover | Resend → Postmark / SMTP | [providers-failover.md](references/providers-failover.md) |
 | Health check | `GET /api/v1/health` | [api-reference.md](references/api-reference.md) |
+| Public platform stats | `GET /api/v1/stats` | [api-reference.md](references/api-reference.md) |
 | Cloud infrastructure | Anycast L7 / High Availability | [deployment.md](references/deployment.md) |
 
 Framework-specific copy-paste integrations: [Laravel](references/laravel.md) · [Node.js / TypeScript](references/nodejs.md) · [Python](references/python.md).
@@ -105,6 +106,7 @@ Base prefix: `/api/v1`.
 | `POST` | `/api/v1/batch` | API key | Send 1–100 emails in one request |
 | `GET` | `/api/v1/emails/{id}` | API key | Fetch the status/log of an email you sent |
 | `GET` | `/api/v1/health` | none | Liveness probe → `{"status":"ok","version":"v1"}` |
+| `GET` | `/api/v1/stats` | none | Cached, threshold-gated public platform stats (zero PII) |
 | `POST` | `/api/v1/webhooks/resend` | provider signature | Inbound provider events (Sendrix-internal; do not call from clients) |
 
 ---

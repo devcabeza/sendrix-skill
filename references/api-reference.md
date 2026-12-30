@@ -273,6 +273,26 @@ Sin autenticación.
 
 > Endpoints adicionales de infraestructura: `GET /up` (Laravel health) y `GET /health` (web, comprueba la conexión a base de datos).
 
+### `GET /api/v1/stats`
+
+Public, unauthenticated, cached (15 min TTL, `Cache-Control: public, max-age=300`, rate-limited 60 req/min). Returns aggregated, zero-PII platform metrics only when each metric meets or exceeds its configured threshold in `config/analytics.php`; metrics below threshold are omitted.
+
+```json
+{
+  "status": "ok",
+  "metrics": {
+    "builders": 42,
+    "emails_processed": 1250,
+    "active_projects": 18,
+    "delivery_rate_30d": 99.1
+  },
+  "capabilities": {
+    "esp_adapters": 8
+  },
+  "generated_at": "2026-12-29T19:00:00+00:00"
+}
+```
+
 ---
 
 ## 5. Webhook entrante del proveedor
