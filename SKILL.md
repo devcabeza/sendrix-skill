@@ -7,7 +7,7 @@ metadata:
   version: 2.0.0
 ---
 
-# Sendrix — Transactional Email Gateway & Proxy
+# EdgeRelay — Transactional Email Gateway & Proxy (formerly Sendrix)
 
 Sendrix is a managed cloud **transactional email gateway and proxy**. Your applications send email to Sendrix over a single HTTP API using a project API key; Sendrix handles the rest: provider delivery, retries/queues, delivery logging, suppression lists, templates, sandbox testing, outbound webhooks and provider failover.
 
@@ -66,19 +66,19 @@ Framework-specific copy-paste integrations: [Laravel](references/laravel.md) · 
 ### Environment variables (client application)
 
 ```dotenv
-SENDRIX_BASE_URL=https://sendrix.alejandrocabeza.dev
-SENDRIX_KEY=sndx_live_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+EDGERELAY_BASE_URL=https://edgerelay.app
+EDGERELAY_KEY=er_live_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 ```
 
-- `SENDRIX_BASE_URL` — base URL of the Sendrix instance (production default `https://sendrix.alejandrocabeza.dev`; local dev `http://localhost:8000`).
-- `SENDRIX_KEY` — a **project API key** generated in the Sendrix dashboard → *Projects*. Keys are scoped to a single project and shown only once at creation.
+- `EDGERELAY_BASE_URL` — base URL of the EdgeRelay instance (production default `https://edgerelay.app`; local dev `http://localhost:8000`).
+- `EDGERELAY_KEY` — a **project API key** generated in the EdgeRelay dashboard → *Projects*. Keys are scoped to a single project and shown only once at creation. (Legacy `SENDRIX_BASE_URL`, `SENDRIX_KEY`, `sndx_live_`, and `sndx_test_` remain supported.)
 
 ### API key types
 
 | Key prefix | Behaviour |
 |---|---|
-| `sndx_live_` | Live key. Emails are delivered through the project's configured provider. |
-| `sndx_test_` | Test key. **Every request is forced into sandbox mode** — emails are captured in the Sandbox Inbox and never sent to a real provider. |
+| `er_live_` (legacy `sndx_live_`) | Live key. Emails are delivered through the project's configured provider. |
+| `er_test_` (legacy `sndx_test_`) | Test key. **Every request is forced into sandbox mode** — emails are captured in the Sandbox Inbox and never sent to a real provider. |
 
 > API keys are hashed (SHA-256) at rest. There is no `X-Project-ID` header and no admin/JWT API in v1 — authentication is the key itself, which resolves the project.
 
